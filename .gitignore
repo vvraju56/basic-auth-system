@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+vendor/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs and temp
+*.log
+localtunnel.log
+localtunnel.err.log
+startup-deploy.tgz
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+deploy/vps/.env
+deploy/aws/.env
+*.pem
+*.ppk
+
+# Large installers / downloads
+downloads/
+composer-setup.exe
+xampp-installer.exe
+
+# Docker runtime data (if created locally)
+**/mysql_data/
+**/mongo_data/
+**/redis_data/
