@@ -1,9 +1,9 @@
-# Auth System - Complete Setup Guide
+﻿# Auth System - Complete Setup Guide
 
 ## Status
 - ✅ **Redis**: Ready at `C:\redis`
 - ❌ **XAMPP**: Need to download & install
-- ❌ **MongoDB**: Need to download & install  
+- ❌ **MongoDB**: Need to download & install
 - ❌ **Composer**: Need to download & install
 
 ---
@@ -52,7 +52,7 @@ C:\redis\redis-server.exe
 php -S localhost:8000
 ```
 
-Open: **http://localhost:8000**
+Open: **http://localhost:8000/login.html**
 
 ---
 
@@ -65,19 +65,16 @@ USE auth_system;
 CREATE TABLE IF NOT EXISTS users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(100) NOT NULL,
-    email VARCHAR(150) NOT NULL UNIQUE,
-    password VARCHAR(255) NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL
 );
 ```
 
 ---
 
-## Configuration (Already Done)
+## Default Configuration
 
-The PHP files are configured for:
-- MySQL: `mysql` host, `root` / `root`
-- MongoDB: `mongodb:27017`
-- Redis: `redis:6379`
-
-(These are Docker defaults - change to `localhost` for local XAMPP)
+The PHP files are configured for local setup defaults:
+- MySQL: `127.0.0.1`, user `root`, password empty by default
+- MongoDB: `mongodb://127.0.0.1:27017`
+- Redis: `127.0.0.1:6379`

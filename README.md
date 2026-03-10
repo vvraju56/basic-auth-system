@@ -1,4 +1,4 @@
-# Full-Stack Authentication and Profile Management System
+﻿# Full-Stack Authentication and Profile Management System
 
 A complete mini authentication system built with:
 
@@ -100,22 +100,6 @@ Session storage format:
 - `php/update_profile.php`
 - `php/logout.php`
 
-## Local Run (Docker)
-
-```bash
-docker compose -f docker-compose.yml up -d --build
-```
-
-Open:
-
-`http://localhost:8000/`
-
-Stop:
-
-```bash
-docker compose -f docker-compose.yml down
-```
-
 ## Local Run (XAMPP/WAMP)
 
 1. Place project inside web root (`htdocs` or equivalent).
@@ -129,20 +113,20 @@ docker compose -f docker-compose.yml down
 
 ## AWS EC2 Deployment
 
-Use scripts in `deploy/aws/`:
-
-```bash
-chmod +x deploy/aws/setup-ec2-amazon-linux.sh
-./deploy/aws/setup-ec2-amazon-linux.sh
-
-cp deploy/aws/.env.example deploy/aws/.env
-nano deploy/aws/.env
-
-chmod +x deploy/aws/deploy-ec2.sh
-./deploy/aws/deploy-ec2.sh
-```
-
-Detailed guide: `deploy/aws/README.md`
+1. Launch EC2 (Amazon Linux 2023), open ports `22` and `80`.
+2. SSH into the instance.
+3. Install Apache, PHP, MySQL client, Redis, and MongoDB.
+4. Copy project files to `/var/www/html/`.
+5. Configure MySQL, MongoDB, and Redis services.
+6. Set PHP environment variables in Apache or systemd:
+   - `MYSQL_HOST`
+   - `MYSQL_DATABASE`
+   - `MYSQL_USER`
+   - `MYSQL_PASSWORD`
+   - `MONGO_URI`
+   - `REDIS_HOST`
+   - `REDIS_PORT`
+7. Restart Apache and test with `http://<EC2_PUBLIC_IP>/login.html`.
 
 ## Security Features Implemented
 
@@ -152,3 +136,4 @@ Detailed guide: `deploy/aws/README.md`
 - Redis token verification before profile read/update/logout
 - Backend validation for username/email/password/age/dob/contact
 - Consistent JSON error responses
+
